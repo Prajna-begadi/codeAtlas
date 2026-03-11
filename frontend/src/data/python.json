@@ -1,0 +1,244 @@
+{
+  "topics": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "description": "What is Python and why learn it?",
+      "content": {
+        "explanation": "Python is a high-level, interpreted programming language known for its simplicity and readability. Created by Guido van Rossum and released in 1991, Python has grown to become one of the most popular languages in the world.\n\nPython is used in fields like web development, data science, artificial intelligence, machine learning, automation, and more. Its clean syntax makes it an ideal first language for beginners.\n\nKey features of Python:\n• Easy to read and write\n• Interpreted (no compilation step)\n• Dynamically typed\n• Large standard library\n• Huge community and ecosystem",
+        "code": "# Your first Python program\nprint(\"Hello, World!\")\n\n# Python uses indentation instead of braces\nname = \"CodeAtlas\"\nprint(f\"Welcome to {name}!\")\n\n# Check Python version\nimport sys\nprint(f\"Python version: {sys.version}\")",
+        "output": "Hello, World!\nWelcome to CodeAtlas!\nPython version: 3.x.x"
+      },
+      "quiz": [
+        {
+          "question": "Who created the Python programming language?",
+          "options": ["James Gosling", "Guido van Rossum", "Linus Torvalds", "Brendan Eich"],
+          "correct": 1,
+          "explanation": "Python was created by Guido van Rossum and first released in 1991."
+        },
+        {
+          "question": "Python uses _______ instead of curly braces for code blocks.",
+          "options": ["Brackets", "Parentheses", "Indentation", "Semicolons"],
+          "correct": 2,
+          "explanation": "Python uses indentation (whitespace) to define code blocks, unlike C or Java which use curly braces."
+        },
+        {
+          "question": "Which function is used to print output in Python?",
+          "options": ["echo()", "console.log()", "printf()", "print()"],
+          "correct": 3,
+          "explanation": "The print() function is used to display output to the console in Python."
+        }
+      ]
+    },
+    {
+      "id": "variables",
+      "title": "Variables",
+      "description": "Storing and managing data with variables",
+      "content": {
+        "explanation": "A variable is a named location in memory that stores a value. In Python, you don't need to declare the type of a variable — Python figures it out automatically (dynamic typing).\n\nVariable naming rules:\n• Must start with a letter or underscore (_)\n• Can contain letters, digits, and underscores\n• Case-sensitive (age and Age are different)\n• Cannot be a reserved keyword\n\nPython supports multiple assignment and variable swapping in one line, making it expressive and concise.",
+        "code": "# Assigning variables\nname = \"Alice\"\nage = 25\nheight = 5.6\nis_student = True\n\n# Print with type\nprint(name, type(name))\nprint(age, type(age))\nprint(height, type(height))\nprint(is_student, type(is_student))\n\n# Multiple assignment\nx, y, z = 1, 2, 3\nprint(x, y, z)\n\n# Swap variables\na, b = 10, 20\na, b = b, a\nprint(f\"a={a}, b={b}\")",
+        "output": "Alice <class 'str'>\n25 <class 'int'>\n5.6 <class 'float'>\nTrue <class 'bool'>\n1 2 3\na=20, b=10"
+      },
+      "quiz": [
+        {
+          "question": "Which variable name is INVALID in Python?",
+          "options": ["my_var", "_hidden", "2start", "camelCase"],
+          "correct": 2,
+          "explanation": "Variable names cannot start with a digit. '2start' is invalid, but 'start2' would be valid."
+        },
+        {
+          "question": "What does dynamic typing mean in Python?",
+          "options": ["Variables change their names at runtime", "Variable types are determined automatically", "You must declare types before use", "Variables cannot be reassigned"],
+          "correct": 1,
+          "explanation": "Dynamic typing means Python automatically determines the type of a variable based on the value assigned to it."
+        },
+        {
+          "question": "What is the output of: x, y = 5, 10; x, y = y, x; print(x, y)?",
+          "options": ["5 10", "10 5", "Error", "5 5"],
+          "correct": 1,
+          "explanation": "Python's tuple unpacking allows swapping in one line. After x, y = y, x, the values are swapped: x=10, y=5."
+        }
+      ]
+    },
+    {
+      "id": "data-types",
+      "title": "Data Types",
+      "description": "Understanding Python's built-in data types",
+      "content": {
+        "explanation": "Python has several built-in data types to represent different kinds of values:\n\n• int — whole numbers (1, -5, 1000)\n• float — decimal numbers (3.14, -0.5)\n• str — text strings ('hello', \"world\")\n• bool — True or False\n• list — ordered, mutable collection [1, 2, 3]\n• tuple — ordered, immutable collection (1, 2, 3)\n• dict — key-value pairs {'name': 'Alice'}\n• set — unique, unordered values {1, 2, 3}\n\nYou can check a variable's type using the type() function and convert between types using int(), float(), str(), etc.",
+        "code": "# Numbers\nx = 42          # int\ny = 3.14        # float\nz = 2 + 3j      # complex\n\n# String\ngreeting = \"Hello, Python!\"\nprint(greeting.upper())\nprint(len(greeting))\n\n# List\nfruits = [\"apple\", \"banana\", \"cherry\"]\nfruits.append(\"mango\")\nprint(fruits)\n\n# Dictionary\nstudent = {\"name\": \"Alice\", \"age\": 22, \"grade\": \"A\"}\nprint(student[\"name\"])\n\n# Type conversion\nnum_str = \"100\"\nnum = int(num_str)\nprint(num + 50)",
+        "output": "HELLO, PYTHON!\n15\n['apple', 'banana', 'cherry', 'mango']\nAlice\n150"
+      },
+      "quiz": [
+        {
+          "question": "Which data type is immutable in Python?",
+          "options": ["list", "dict", "set", "tuple"],
+          "correct": 3,
+          "explanation": "Tuples are immutable — once created, their elements cannot be changed. Lists, dicts, and sets are mutable."
+        },
+        {
+          "question": "What does len('Python') return?",
+          "options": ["5", "6", "7", "Error"],
+          "correct": 1,
+          "explanation": "len() returns the number of characters in a string. 'Python' has 6 characters."
+        },
+        {
+          "question": "How do you access the value 'Alice' from: student = {'name': 'Alice'}?",
+          "options": ["student.name", "student(name)", "student['name']", "student->name"],
+          "correct": 2,
+          "explanation": "Dictionary values are accessed using square bracket notation with the key: student['name']."
+        }
+      ]
+    },
+    {
+      "id": "operators",
+      "title": "Operators",
+      "description": "Performing calculations and comparisons",
+      "content": {
+        "explanation": "Operators are special symbols that perform operations on values. Python has several types:\n\nArithmetic: +, -, *, /, //, %, **\nComparison: ==, !=, <, >, <=, >=\nLogical: and, or, not\nAssignment: =, +=, -=, *=, /=\nBitwise: &, |, ^, ~, <<, >>\nIdentity: is, is not\nMembership: in, not in\n\nThe // operator performs floor division (integer quotient), ** is exponentiation, and % gives the remainder.",
+        "code": "# Arithmetic operators\na, b = 15, 4\nprint(a + b)   # 19\nprint(a - b)   # 11\nprint(a * b)   # 60\nprint(a / b)   # 3.75\nprint(a // b)  # 3  (floor division)\nprint(a % b)   # 3  (remainder)\nprint(a ** b)  # 50625\n\n# Comparison operators\nprint(10 == 10)  # True\nprint(5 != 3)    # True\nprint(7 > 9)     # False\n\n# Logical operators\nprint(True and False)  # False\nprint(True or False)   # True\nprint(not True)        # False\n\n# Membership\nfruits = ['apple', 'banana']\nprint('apple' in fruits)  # True",
+        "output": "19\n11\n60\n3.75\n3\n3\n50625\nTrue\nTrue\nFalse\nFalse\nTrue\nFalse\nTrue"
+      },
+      "quiz": [
+        {
+          "question": "What is the result of 17 // 5 in Python?",
+          "options": ["3.4", "3", "2", "12"],
+          "correct": 1,
+          "explanation": "// is floor division, which divides and rounds down to the nearest integer. 17 // 5 = 3."
+        },
+        {
+          "question": "What does the ** operator do?",
+          "options": ["Multiply twice", "Exponentiation (power)", "Bitwise AND", "Double equals"],
+          "correct": 1,
+          "explanation": "** is the exponentiation operator. For example, 2 ** 3 = 8 (2 raised to the power 3)."
+        },
+        {
+          "question": "Which operator checks if a value exists in a list?",
+          "options": ["==", "is", "in", "contains"],
+          "correct": 2,
+          "explanation": "The 'in' membership operator checks if a value exists within a sequence like a list or string."
+        }
+      ]
+    },
+    {
+      "id": "loops",
+      "title": "Loops",
+      "description": "Repeating code with for and while loops",
+      "content": {
+        "explanation": "Loops allow you to repeat a block of code multiple times. Python has two types of loops:\n\n1. for loop — iterates over a sequence (list, range, string, etc.)\n2. while loop — repeats as long as a condition is True\n\nUseful loop control statements:\n• break — exits the loop completely\n• continue — skips the rest of the current iteration\n• else — runs after the loop completes normally (no break)\n\nThe range() function generates sequences of numbers commonly used with for loops. range(start, stop, step).",
+        "code": "# for loop\nfor i in range(5):\n    print(i, end=' ')\nprint()\n\n# Looping over a list\nfruits = [\"apple\", \"banana\", \"cherry\"]\nfor fruit in fruits:\n    print(f\"I like {fruit}\")\n\n# while loop\ncounter = 0\nwhile counter < 3:\n    print(f\"Count: {counter}\")\n    counter += 1\n\n# Loop with break\nfor n in range(10):\n    if n == 5:\n        break\n    print(n, end=' ')\nprint()\n\n# List comprehension\nsquares = [x**2 for x in range(6)]\nprint(squares)",
+        "output": "0 1 2 3 4 \nI like apple\nI like banana\nI like cherry\nCount: 0\nCount: 1\nCount: 2\n0 1 2 3 4 \n[0, 1, 4, 9, 16, 25]"
+      },
+      "quiz": [
+        {
+          "question": "What is a Python loop used for?",
+          "options": ["Creating variables", "Repeating code", "Declaring classes", "Importing modules"],
+          "correct": 1,
+          "explanation": "Loops are used to repeat a block of code multiple times, either for a fixed count or while a condition is true."
+        },
+        {
+          "question": "What does range(2, 8, 2) produce?",
+          "options": ["[2, 4, 6, 8]", "[2, 4, 6]", "[2, 8, 2]", "[0, 2, 4, 6]"],
+          "correct": 1,
+          "explanation": "range(start, stop, step) generates numbers from 2 up to (not including) 8, stepping by 2: [2, 4, 6]."
+        },
+        {
+          "question": "Which keyword immediately exits a loop?",
+          "options": ["exit", "stop", "continue", "break"],
+          "correct": 3,
+          "explanation": "The 'break' statement immediately terminates the loop and transfers execution to the line after the loop."
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "description": "Writing reusable blocks of code",
+      "content": {
+        "explanation": "A function is a reusable block of code that performs a specific task. Functions help organize code, reduce repetition, and make programs easier to read and maintain.\n\nKey concepts:\n• def keyword defines a function\n• Parameters are inputs the function accepts\n• return sends a value back to the caller\n• Default parameter values make arguments optional\n• *args — variable positional arguments\n• **kwargs — variable keyword arguments\n\nPython supports first-class functions, meaning functions can be passed as arguments, returned from other functions, and assigned to variables.",
+        "code": "# Basic function\ndef greet(name):\n    return f\"Hello, {name}!\"\n\nprint(greet(\"Alice\"))\n\n# Default parameters\ndef power(base, exp=2):\n    return base ** exp\n\nprint(power(3))    # 9\nprint(power(2, 8)) # 256\n\n# Multiple return values\ndef min_max(numbers):\n    return min(numbers), max(numbers)\n\nlo, hi = min_max([5, 2, 8, 1, 9])\nprint(f\"Min: {lo}, Max: {hi}\")\n\n# Lambda function\ndouble = lambda x: x * 2\nprint(double(7))\n\n# *args\ndef total(*nums):\n    return sum(nums)\n\nprint(total(1, 2, 3, 4, 5))",
+        "output": "Hello, Alice!\n9\n256\nMin: 1, Max: 9\n14\n15"
+      },
+      "quiz": [
+        {
+          "question": "Which keyword is used to define a function in Python?",
+          "options": ["function", "func", "def", "define"],
+          "correct": 2,
+          "explanation": "The 'def' keyword is used to define a function in Python, followed by the function name and parentheses."
+        },
+        {
+          "question": "What does *args allow in a function?",
+          "options": ["Only keyword arguments", "A fixed number of arguments", "Variable number of positional arguments", "Default argument values"],
+          "correct": 2,
+          "explanation": "*args allows a function to accept any number of positional arguments, which are collected into a tuple."
+        },
+        {
+          "question": "What is a lambda function?",
+          "options": ["A function defined in a class", "A built-in Python function", "An anonymous one-line function", "A recursive function"],
+          "correct": 2,
+          "explanation": "A lambda is a small anonymous function defined with the lambda keyword, typically used for short, one-line operations."
+        }
+      ]
+    },
+    {
+      "id": "oop",
+      "title": "OOP",
+      "description": "Object-Oriented Programming with classes",
+      "content": {
+        "explanation": "Object-Oriented Programming (OOP) is a programming paradigm that organizes code around objects — bundles of data (attributes) and behavior (methods).\n\nKey OOP concepts in Python:\n• Class — blueprint for creating objects\n• Object/Instance — a specific realization of a class\n• __init__ — constructor method, called when object is created\n• self — reference to the current instance\n• Inheritance — a class can inherit from another\n• Encapsulation — hiding internal details\n• Polymorphism — same interface, different behavior",
+        "code": "class Animal:\n    def __init__(self, name, sound):\n        self.name = name\n        self.sound = sound\n\n    def speak(self):\n        return f\"{self.name} says {self.sound}!\"\n\n    def __str__(self):\n        return f\"Animal({self.name})\"\n\n# Inheritance\nclass Dog(Animal):\n    def __init__(self, name):\n        super().__init__(name, \"Woof\")\n\n    def fetch(self, item):\n        return f\"{self.name} fetches the {item}!\"\n\n# Create objects\ncat = Animal(\"Cat\", \"Meow\")\ndog = Dog(\"Rex\")\n\nprint(cat.speak())\nprint(dog.speak())\nprint(dog.fetch(\"ball\"))\nprint(str(cat))",
+        "output": "Cat says Meow!\nRex says Woof!\nRex fetches the ball!\nAnimal(Cat)"
+      },
+      "quiz": [
+        {
+          "question": "What is the __init__ method in a Python class?",
+          "options": ["A method to destroy objects", "A constructor called when an object is created", "A method for printing objects", "A static class method"],
+          "correct": 1,
+          "explanation": "__init__ is the constructor method that Python calls automatically when you create a new instance of a class."
+        },
+        {
+          "question": "What does 'self' refer to in a class method?",
+          "options": ["The class itself", "The parent class", "The current instance of the class", "A global variable"],
+          "correct": 2,
+          "explanation": "'self' refers to the specific instance of the class that the method is being called on."
+        },
+        {
+          "question": "Which OOP concept does class Dog(Animal) demonstrate?",
+          "options": ["Encapsulation", "Polymorphism", "Abstraction", "Inheritance"],
+          "correct": 3,
+          "explanation": "Dog(Animal) shows inheritance — Dog inherits attributes and methods from the Animal parent class."
+        }
+      ]
+    },
+    {
+      "id": "file-handling",
+      "title": "File Handling",
+      "description": "Reading and writing files in Python",
+      "content": {
+        "explanation": "Python makes it easy to work with files using the built-in open() function.\n\nFile modes:\n• 'r' — read (default)\n• 'w' — write (overwrites)\n• 'a' — append\n• 'rb'/'wb' — binary read/write\n\nBest practice: Use the with statement (context manager) when working with files. It automatically closes the file after the block, even if an error occurs.\n\nCommon operations:\n• read() — reads entire file as string\n• readlines() — reads lines into a list\n• write() — writes a string to the file\n• writelines() — writes a list of strings",
+        "code": "# Writing to a file\nwith open(\"example.txt\", \"w\") as f:\n    f.write(\"Hello, File!\\n\")\n    f.write(\"Python file handling is easy.\\n\")\n    f.write(\"Line 3\\n\")\n\n# Reading entire file\nwith open(\"example.txt\", \"r\") as f:\n    content = f.read()\n    print(content)\n\n# Reading line by line\nwith open(\"example.txt\", \"r\") as f:\n    for i, line in enumerate(f, 1):\n        print(f\"Line {i}: {line.strip()}\") \n\n# Appending\nwith open(\"example.txt\", \"a\") as f:\n    f.write(\"Appended line\\n\")\n\nprint(\"Done!\")",
+        "output": "Hello, File!\nPython file handling is easy.\nLine 3\n\nLine 1: Hello, File!\nLine 2: Python file handling is easy.\nLine 3: Line 3\nDone!"
+      },
+      "quiz": [
+        {
+          "question": "What file mode is used to append data without overwriting?",
+          "options": ["'w'", "'r'", "'a'", "'x'"],
+          "correct": 2,
+          "explanation": "'a' (append) mode opens a file for writing but adds content at the end instead of overwriting existing content."
+        },
+        {
+          "question": "Why should you use 'with open()' for file handling?",
+          "options": ["It's faster", "It automatically closes the file", "It allows binary mode", "It's required for reading"],
+          "correct": 1,
+          "explanation": "The 'with' statement ensures the file is automatically closed after the block, even if an exception occurs."
+        },
+        {
+          "question": "What does readlines() return?",
+          "options": ["The first line only", "A single string of all content", "A list of all lines", "The number of lines"],
+          "correct": 2,
+          "explanation": "readlines() reads all lines from the file and returns them as a list, where each element is one line including the newline character."
+        }
+      ]
+    }
+  ]
+}

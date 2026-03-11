@@ -1,0 +1,184 @@
+{
+  "topics": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "description": "What is C++ and how it extends C",
+      "content": {
+        "explanation": "C++ is a general-purpose programming language created by Bjarne Stroustrup as an extension of C, adding object-oriented features while maintaining C's performance and low-level capabilities.\n\nC++ supports:\n• Procedural programming (like C)\n• Object-oriented programming\n• Generic programming (templates)\n• Functional programming\n\nC++ is widely used in:\n• Game development (Unreal Engine)\n• System software and OS development\n• High-frequency trading\n• Graphics and rendering engines\n• Embedded systems\n\nModern C++ (C++11, C++14, C++17, C++20) has greatly improved the language with better syntax and features.",
+        "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // C++ uses cout instead of printf\n    cout << \"Hello, World!\" << endl;\n    \n    // Variables\n    string name = \"CodeAtlas\"; // std::string\n    int year = 2024;\n    \n    cout << \"Welcome to \" << name\n         << \" in \" << year << \"!\" << endl;\n    \n    // Auto type deduction (C++11)\n    auto pi = 3.14159;\n    auto message = string(\"C++ is powerful!\");\n    \n    cout << \"Pi = \" << pi << endl;\n    cout << message << endl;\n    \n    return 0;\n}",
+        "output": "Hello, World!\nWelcome to CodeAtlas in 2024!\nPi = 3.14159\nC++ is powerful!"
+      },
+      "quiz": [
+        {
+          "question": "Who created C++?",
+          "options": ["Dennis Ritchie", "Linus Torvalds", "Bjarne Stroustrup", "Ken Thompson"],
+          "correct": 2,
+          "explanation": "C++ was created by Bjarne Stroustrup at Bell Labs, initially called 'C with Classes' around 1979-1983."
+        },
+        {
+          "question": "What does 'using namespace std;' do?",
+          "options": ["Creates a new namespace", "Allows using std:: names without prefix", "Imports a library", "Enables OOP features"],
+          "correct": 1,
+          "explanation": "'using namespace std;' allows you to use standard library names like cout and string without the 'std::' prefix."
+        },
+        {
+          "question": "What does 'auto' do in C++11?",
+          "options": ["Creates automatic variables", "Enables automatic memory management", "Lets the compiler deduce the type", "Creates anonymous functions"],
+          "correct": 2,
+          "explanation": "The 'auto' keyword lets the compiler automatically deduce the type of a variable from its initializer expression."
+        }
+      ]
+    },
+    {
+      "id": "classes",
+      "title": "Classes & OOP",
+      "description": "Object-oriented programming in C++",
+      "content": {
+        "explanation": "C++ fully supports object-oriented programming with classes.\n\nAccess specifiers:\n• public — accessible from anywhere\n• private — only accessible within the class (default)\n• protected — accessible within class and subclasses\n\nKey features:\n• Constructor — initializes objects (can be overloaded)\n• Destructor — ~ClassName() — cleanup when object is destroyed\n• Initializer list — efficient way to initialize members\n• Operator overloading — redefine operators for classes\n\nC++ allows multiple inheritance (unlike Java/Python which limit to one class).",
+        "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Animal {\nprivate:\n    string name;\n    string sound;\n\npublic:\n    // Constructor with initializer list\n    Animal(string n, string s) : name(n), sound(s) {}\n    \n    // Virtual function for polymorphism\n    virtual string speak() const {\n        return name + \" says \" + sound;\n    }\n    \n    string getName() const { return name; }\n    \n    // Destructor\n    virtual ~Animal() {}\n};\n\nclass Dog : public Animal {\npublic:\n    Dog(string name) : Animal(name, \"Woof!\") {}\n    \n    string speak() const override {\n        return Animal::speak() + \" 🐕\";\n    }\n};\n\nint main() {\n    Animal cat(\"Cat\", \"Meow\");\n    Dog dog(\"Rex\");\n    \n    cout << cat.speak() << endl;\n    cout << dog.speak() << endl;\n    \n    // Polymorphism with pointer\n    Animal* ptr = &dog;\n    cout << ptr->speak() << endl;\n    \n    return 0;\n}",
+        "output": "Cat says Meow\nRex says Woof! 🐕\nRex says Woof! 🐕"
+      },
+      "quiz": [
+        {
+          "question": "What are the three access specifiers in C++?",
+          "options": ["global, local, static", "public, private, protected", "read, write, execute", "open, closed, sealed"],
+          "correct": 1,
+          "explanation": "C++ has three access specifiers: public (accessible anywhere), private (class only), and protected (class and subclasses)."
+        },
+        {
+          "question": "What is the purpose of 'virtual' keyword in C++?",
+          "options": ["Creates an abstract class", "Makes a function invisible", "Enables runtime polymorphism", "Marks a function as inline"],
+          "correct": 2,
+          "explanation": "The 'virtual' keyword enables runtime polymorphism, allowing derived class methods to be called through base class pointers."
+        },
+        {
+          "question": "What does a destructor do?",
+          "options": ["Creates new objects", "Overloads operators", "Cleans up resources when an object is destroyed", "Initializes class members"],
+          "correct": 2,
+          "explanation": "A destructor (~ClassName) is automatically called when an object goes out of scope or is deleted, freeing resources."
+        }
+      ]
+    },
+    {
+      "id": "stl",
+      "title": "STL",
+      "description": "Standard Template Library — containers and algorithms",
+      "content": {
+        "explanation": "The Standard Template Library (STL) is a powerful set of C++ template classes providing common data structures and algorithms.\n\nSTL Components:\n1. Containers — store data\n   • vector<T> — dynamic array\n   • list<T> — doubly linked list\n   • map<K,V> — sorted key-value pairs\n   • unordered_map<K,V> — hash map (faster)\n   • set<T>, stack<T>, queue<T>\n\n2. Algorithms — operate on containers\n   • sort(), find(), count()\n   • min(), max(), accumulate()\n\n3. Iterators — navigate containers\n   • begin(), end(), rbegin()\n\nSTL uses templates, making it type-safe and reusable.",
+        "code": "#include <iostream>\n#include <vector>\n#include <map>\n#include <algorithm>\n#include <numeric>\nusing namespace std;\n\nint main() {\n    // Vector\n    vector<int> nums = {5, 2, 8, 1, 9, 3};\n    sort(nums.begin(), nums.end());\n    \n    cout << \"Sorted: \";\n    for (int n : nums) cout << n << \" \";\n    cout << endl;\n    \n    cout << \"Sum: \" << accumulate(nums.begin(), nums.end(), 0) << endl;\n    cout << \"Max: \" << *max_element(nums.begin(), nums.end()) << endl;\n    \n    // Map\n    map<string, int> scores;\n    scores[\"Alice\"] = 95;\n    scores[\"Bob\"] = 87;\n    scores[\"Charlie\"] = 92;\n    \n    for (auto& [name, score] : scores) {\n        cout << name << \": \" << score << endl;\n    }\n    \n    return 0;\n}",
+        "output": "Sorted: 1 2 3 5 8 9 \nSum: 28\nMax: 9\nAlice: 95\nBob: 87\nCharlie: 92"
+      },
+      "quiz": [
+        {
+          "question": "Which STL container implements a dynamic array?",
+          "options": ["list", "deque", "vector", "array"],
+          "correct": 2,
+          "explanation": "std::vector is a dynamic array that automatically resizes. It provides O(1) random access and amortized O(1) push_back."
+        },
+        {
+          "question": "What do iterators do in STL?",
+          "options": ["Count elements", "Point to and navigate through container elements", "Sort containers", "Copy containers"],
+          "correct": 1,
+          "explanation": "Iterators provide a uniform way to traverse container elements using begin() and end() pointers."
+        },
+        {
+          "question": "What is the difference between map and unordered_map?",
+          "options": ["map allows duplicate keys", "unordered_map is sorted", "map is sorted; unordered_map uses hashing (faster average)", "They are identical"],
+          "correct": 2,
+          "explanation": "map keeps keys sorted (O(log n) operations). unordered_map uses hashing for O(1) average operations but has no ordering."
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "title": "Templates",
+      "description": "Generic programming with function and class templates",
+      "content": {
+        "explanation": "Templates allow writing type-independent code in C++. This is C++'s approach to generic programming.\n\nTwo types of templates:\n1. Function templates — work with any compatible type\n2. Class templates — create type-safe generic data structures\n\nTemplate specialization allows overriding behavior for specific types.\n\nModern C++ introduced:\n• auto return types\n• Variadic templates (...args)\n• Concepts (C++20) — template constraints\n\nTemplates are resolved at compile time, resulting in efficient, type-safe code without runtime overhead.",
+        "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\n// Function template\ntemplate <typename T>\nT maxOf(T a, T b) {\n    return (a > b) ? a : b;\n}\n\n// Class template\ntemplate <typename T>\nclass Stack {\nprivate:\n    vector<T> data;\npublic:\n    void push(T item) { data.push_back(item); }\n    T pop() {\n        T top = data.back();\n        data.pop_back();\n        return top;\n    }\n    bool empty() const { return data.empty(); }\n    int size() const { return data.size(); }\n};\n\nint main() {\n    // Function template with different types\n    cout << maxOf(3, 7) << endl;\n    cout << maxOf(3.14, 2.71) << endl;\n    cout << maxOf(string(\"apple\"), string(\"mango\")) << endl;\n    \n    // Class template\n    Stack<int> s;\n    s.push(10); s.push(20); s.push(30);\n    cout << \"Popped: \" << s.pop() << endl;\n    cout << \"Size: \" << s.size() << endl;\n    \n    return 0;\n}",
+        "output": "7\n3.14\nmango\nPopped: 30\nSize: 2"
+      },
+      "quiz": [
+        {
+          "question": "What keyword is used to define a template function?",
+          "options": ["generic", "template", "type", "any"],
+          "correct": 1,
+          "explanation": "The 'template' keyword with 'typename T' (or 'class T') is used to define a generic function or class."
+        },
+        {
+          "question": "When are templates resolved in C++?",
+          "options": ["At runtime", "At link time", "At compile time", "At startup"],
+          "correct": 2,
+          "explanation": "Templates are resolved at compile time — the compiler generates specific code for each type used. This enables zero-overhead abstraction."
+        },
+        {
+          "question": "What is template specialization?",
+          "options": ["A faster template", "A template that only works for one type", "Overriding template behavior for a specific type", "A template inside a class"],
+          "correct": 2,
+          "explanation": "Template specialization allows you to provide a specific implementation for a particular type, overriding the generic template."
+        }
+      ]
+    },
+    {
+      "id": "loops",
+      "title": "Loops",
+      "description": "Looping in C++ with range-based for",
+      "content": {
+        "explanation": "C++ supports all C loop types plus the range-based for loop (C++11):\n\n• for — traditional with init, condition, update\n• range-for — cleaner iteration over containers\n• while — condition-based\n• do-while — at least one execution\n\nThe range-based for loop is the most idiomatic C++ way to iterate:\nfor (auto& element : container) { ... }\n\nUsing const auto& avoids copying, and auto& allows modification.\n\nC++ also provides algorithms like std::for_each as functional alternatives.",
+        "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Traditional for\n    cout << \"For: \";\n    for (int i = 1; i <= 5; i++) {\n        cout << i << \" \";\n    }\n    cout << endl;\n    \n    // Range-based for (C++11)\n    vector<string> langs = {\"C\", \"C++\", \"Java\", \"Python\"};\n    cout << \"Languages: \";\n    for (const auto& lang : langs) {\n        cout << lang << \" \";\n    }\n    cout << endl;\n    \n    // Modify elements with reference\n    vector<int> nums = {1, 2, 3, 4, 5};\n    for (auto& n : nums) n *= 2;  // double each\n    \n    cout << \"Doubled: \";\n    for (auto n : nums) cout << n << \" \";\n    cout << endl;\n    \n    // std::for_each\n    cout << \"for_each: \";\n    for_each(nums.begin(), nums.end(),\n             [](int n) { cout << n << \" \"; });\n    \n    return 0;\n}",
+        "output": "For: 1 2 3 4 5 \nLanguages: C C++ Java Python \nDoubled: 2 4 6 8 10 \nfor_each: 2 4 6 8 10 "
+      },
+      "quiz": [
+        {
+          "question": "What C++ version introduced the range-based for loop?",
+          "options": ["C++98", "C++03", "C++11", "C++17"],
+          "correct": 2,
+          "explanation": "The range-based for loop was introduced in C++11, providing a cleaner syntax for iterating over containers."
+        },
+        {
+          "question": "What does 'auto&' mean in a range-based for loop?",
+          "options": ["Auto-typed copy of element", "Reference to element (avoids copy)", "A temporary reference", "An iterator"],
+          "correct": 1,
+          "explanation": "auto& creates a reference to each element, avoiding expensive copies, and allows modification of the original container."
+        },
+        {
+          "question": "What does std::for_each require as arguments?",
+          "options": ["Just a container", "A range (begin, end) and a callable", "A condition and action", "An index and container"],
+          "correct": 1,
+          "explanation": "std::for_each takes a start iterator, end iterator, and a callable (function, lambda, etc.) applied to each element."
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Smart Pointers",
+      "description": "Modern C++ memory management",
+      "content": {
+        "explanation": "Modern C++ (C++11+) introduced smart pointers to automate memory management and eliminate memory leaks.\n\n• unique_ptr<T> — sole ownership, automatically deleted\n• shared_ptr<T> — shared ownership, reference counted\n• weak_ptr<T> — non-owning reference to shared_ptr\n\nBenefit: RAII (Resource Acquisition Is Initialization) — resources are tied to object lifetimes.\n\nWhen to use:\n• Prefer unique_ptr for exclusive ownership\n• Use shared_ptr when multiple owners are needed\n• Avoid raw new/delete in modern C++\n\nSmart pointers work just like raw pointers using -> and * operators.",
+        "code": "#include <iostream>\n#include <memory>\nusing namespace std;\n\nclass Resource {\npublic:\n    string name;\n    Resource(string n) : name(n) {\n        cout << \"Created: \" << name << endl;\n    }\n    ~Resource() {\n        cout << \"Destroyed: \" << name << endl;\n    }\n    void use() {\n        cout << \"Using: \" << name << endl;\n    }\n};\n\nint main() {\n    // unique_ptr - single owner\n    {\n        auto ptr = make_unique<Resource>(\"Widget\");\n        ptr->use();\n        // Automatically deleted at end of scope\n    }\n    cout << \"--- Block ended ---\" << endl;\n    \n    // shared_ptr - multiple owners\n    auto shared1 = make_shared<Resource>(\"Shared\");\n    {\n        auto shared2 = shared1; // both own it\n        cout << \"Count: \" << shared1.use_count() << endl;\n        shared2->use();\n    }\n    cout << \"Count: \" << shared1.use_count() << endl;\n    \n    return 0;\n}",
+        "output": "Created: Widget\nUsing: Widget\nDestroyed: Widget\n--- Block ended ---\nCreated: Shared\nCount: 2\nUsing: Shared\nCount: 1\nDestroyed: Shared"
+      },
+      "quiz": [
+        {
+          "question": "Which smart pointer enforces exclusive (single) ownership?",
+          "options": ["shared_ptr", "weak_ptr", "raw_ptr", "unique_ptr"],
+          "correct": 3,
+          "explanation": "unique_ptr enforces exclusive ownership — it cannot be copied, only moved. The resource is deleted when the unique_ptr is destroyed."
+        },
+        {
+          "question": "What does RAII stand for?",
+          "options": ["Random Access Is Immediate", "Resource Acquisition Is Initialization", "Runtime Array Index Invalidation", "Reference And Identifier Initialization"],
+          "correct": 1,
+          "explanation": "RAII — Resource Acquisition Is Initialization — ties resource lifetime to object lifetime. Resources are released in destructors."
+        },
+        {
+          "question": "When is a unique_ptr's resource automatically freed?",
+          "options": ["When program ends", "When explicitly called", "When it goes out of scope", "When referenced as NULL"],
+          "correct": 2,
+          "explanation": "unique_ptr automatically frees its resource when it goes out of scope (RAII), eliminating the need for explicit delete."
+        }
+      ]
+    }
+  ]
+}

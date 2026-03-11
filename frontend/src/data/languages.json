@@ -1,0 +1,47 @@
+[
+  {
+    "id": "python",
+    "name": "Python",
+    "icon": "🐍",
+    "tagline": "Beginner-friendly language used for AI and web development",
+    "color": "#3b82f6",
+    "accent": "#dbeafe",
+    "level": "Beginner"
+  },
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "icon": "⚡",
+    "tagline": "The language of the web — runs in every browser",
+    "color": "#f59e0b",
+    "accent": "#fef3c7",
+    "level": "Beginner"
+  },
+  {
+    "id": "java",
+    "name": "Java",
+    "icon": "☕",
+    "tagline": "Robust, class-based language used in enterprise applications",
+    "color": "#ef4444",
+    "accent": "#fee2e2",
+    "level": "Intermediate"
+  },
+  {
+    "id": "c",
+    "name": "C",
+    "icon": "⚙️",
+    "tagline": "Low-level system programming language close to hardware",
+    "color": "#8b5cf6",
+    "accent": "#ede9fe",
+    "level": "Intermediate"
+  },
+  {
+    "id": "cpp",
+    "name": "C++",
+    "icon": "🚀",
+    "tagline": "Powerful language for systems, games and high-performance apps",
+    "color": "#06b6d4",
+    "accent": "#cffafe",
+    "level": "Advanced"
+  }
+]

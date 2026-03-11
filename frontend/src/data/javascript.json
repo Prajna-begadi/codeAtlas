@@ -1,0 +1,244 @@
+{
+  "topics": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "description": "What is JavaScript and how it works",
+      "content": {
+        "explanation": "JavaScript (JS) is a lightweight, interpreted programming language with first-class functions. It was originally designed for web browsers but now runs everywhere — servers (Node.js), mobile apps, desktop apps, and more.\n\nJavaScript is the language that makes web pages interactive. Every button click, animation, form validation, and dynamic update on a website is powered by JavaScript.\n\nKey characteristics:\n• Dynamically typed\n• Event-driven and asynchronous\n• Prototype-based object orientation\n• Runs in the browser without compilation\n• Supports functional and OOP styles",
+        "code": "// Your first JavaScript program\nconsole.log(\"Hello, World!\");\n\n// Variables\nlet name = \"CodeAtlas\";\nconst year = 2024;\nvar legacy = \"old way\";\n\nconsole.log(`Welcome to ${name} in ${year}!`);\n\n// JavaScript is dynamic\nlet x = 42;\nconsole.log(typeof x);  // number\nx = \"now a string\";\nconsole.log(typeof x);  // string",
+        "output": "Hello, World!\nWelcome to CodeAtlas in 2024!\nnumber\nstring"
+      },
+      "quiz": [
+        {
+          "question": "Where was JavaScript originally designed to run?",
+          "options": ["Servers", "Web browsers", "Mobile devices", "Desktop applications"],
+          "correct": 1,
+          "explanation": "JavaScript was originally designed to run in web browsers to make web pages interactive."
+        },
+        {
+          "question": "Which keyword declares a constant in JavaScript?",
+          "options": ["var", "let", "const", "static"],
+          "correct": 2,
+          "explanation": "'const' declares a block-scoped variable whose value cannot be reassigned after initialization."
+        },
+        {
+          "question": "What does 'typeof' do?",
+          "options": ["Converts a value to a type", "Returns the type of a value as a string", "Checks if two types match", "Declares a typed variable"],
+          "correct": 1,
+          "explanation": "typeof is an operator that returns a string indicating the type of the operand (e.g., 'number', 'string', 'boolean')."
+        }
+      ]
+    },
+    {
+      "id": "variables",
+      "title": "Variables",
+      "description": "var, let, and const explained",
+      "content": {
+        "explanation": "JavaScript has three ways to declare variables:\n\n• var — old way, function-scoped, hoisted (avoid in modern code)\n• let — block-scoped, can be reassigned, not hoisted usably\n• const — block-scoped, cannot be reassigned (but objects/arrays are still mutable)\n\nScoping rules are critical in JavaScript. Block scope means the variable only exists within the {} block where it's defined.\n\nBest practice: Use const by default. Use let when you need to reassign. Avoid var in modern code.",
+        "code": "// var - function scoped\nfunction varExample() {\n    if (true) {\n        var x = 10; // accessible outside if block!\n    }\n    console.log(x); // 10 — no error\n}\nvarExample();\n\n// let - block scoped\nfunction letExample() {\n    if (true) {\n        let y = 20;\n        console.log(y); // 20\n    }\n    // console.log(y); // ReferenceError!\n}\nletExample();\n\n// const - cannot be reassigned\nconst PI = 3.14159;\nconsole.log(PI);\n// PI = 3; // TypeError!\n\n// But const objects are mutable:\nconst person = { name: \"Alice\" };\nperson.name = \"Bob\"; // OK!\nconsole.log(person.name);",
+        "output": "10\n20\n3.14159\nBob"
+      },
+      "quiz": [
+        {
+          "question": "Which variable declaration is block-scoped in JavaScript?",
+          "options": ["var", "let", "Both var and let", "Neither"],
+          "correct": 1,
+          "explanation": "'let' is block-scoped, meaning it's only accessible within the block {} in which it's declared."
+        },
+        {
+          "question": "Can you change properties of a const object?",
+          "options": ["No, const makes everything immutable", "Yes, only the binding is constant", "Only if you use Object.freeze()", "Only in strict mode"],
+          "correct": 1,
+          "explanation": "const prevents reassignment of the variable binding, but the object itself remains mutable. You can add or change properties."
+        },
+        {
+          "question": "What is hoisting in JavaScript?",
+          "options": ["Moving code to the cloud", "Declarations being moved to the top of their scope", "A way to import modules", "An optimization technique"],
+          "correct": 1,
+          "explanation": "Hoisting is JavaScript's behavior of moving variable and function declarations to the top of their scope before code execution."
+        }
+      ]
+    },
+    {
+      "id": "data-types",
+      "title": "Data Types",
+      "description": "Primitives and objects in JavaScript",
+      "content": {
+        "explanation": "JavaScript has 8 data types:\n\nPrimitive types (immutable):\n• Number — all numbers (integers and floats): 42, 3.14\n• BigInt — very large integers: 9007199254740991n\n• String — text: 'hello', \"world\", `template`\n• Boolean — true or false\n• undefined — declared but not assigned\n• null — intentional absence of value\n• Symbol — unique identifier\n\nObject type (mutable):\n• Object — arrays, functions, objects, etc.\n\nJavaScript uses coercion to convert types automatically, which can cause unexpected behavior.",
+        "code": "// Primitive types\nlet num = 42;\nlet big = 9007199254740991n;\nlet str = \"JavaScript\";\nlet bool = true;\nlet undef = undefined;\nlet nothing = null;\n\nconsole.log(typeof num);   // number\nconsole.log(typeof str);   // string\nconsole.log(typeof bool);  // boolean\nconsole.log(typeof undef); // undefined\nconsole.log(typeof null);  // object (quirk!)\n\n// Type coercion\nconsole.log(\"5\" + 3);      // \"53\" (string concat)\nconsole.log(\"5\" - 3);      // 2 (numeric)\nconsole.log(5 == \"5\");     // true (loose equality)\nconsole.log(5 === \"5\");    // false (strict equality)",
+        "output": "number\nstring\nboolean\nundefined\nobject\n\"53\"\n2\ntrue\nfalse"
+      },
+      "quiz": [
+        {
+          "question": "What does typeof null return?",
+          "options": ["null", "undefined", "object", "none"],
+          "correct": 2,
+          "explanation": "typeof null returns 'object' — this is a well-known JavaScript bug that exists for historical compatibility reasons."
+        },
+        {
+          "question": "What is the result of '5' + 3 in JavaScript?",
+          "options": ["8", "'53'", "53", "Error"],
+          "correct": 1,
+          "explanation": "When + is used with a string, JavaScript converts the number to a string and concatenates them, resulting in '53'."
+        },
+        {
+          "question": "What is the difference between == and ===?",
+          "options": ["No difference", "=== is faster", "=== checks type AND value; == only checks value", "== is newer than ==="],
+          "correct": 2,
+          "explanation": "=== is strict equality checking both value and type. == does type coercion before comparison. Always prefer ===."
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "description": "Function declarations, expressions and arrow functions",
+      "content": {
+        "explanation": "JavaScript has multiple ways to define functions:\n\n1. Function Declaration — hoisted, can be called before defined\n2. Function Expression — assigned to a variable, not hoisted\n3. Arrow Function (ES6) — concise syntax, no own 'this'\n\nArrow functions are the modern preferred syntax for most cases. They're shorter and handle 'this' differently.\n\nHigher-order functions accept or return other functions. Common built-in HOFs include: map(), filter(), reduce().",
+        "code": "// Function declaration\nfunction add(a, b) {\n    return a + b;\n}\nconsole.log(add(3, 4));  // 7\n\n// Arrow function\nconst multiply = (a, b) => a * b;\nconsole.log(multiply(3, 4));  // 12\n\n// Default parameters\nconst greet = (name = \"World\") => `Hello, ${name}!`;\nconsole.log(greet());          // Hello, World!\nconsole.log(greet(\"Alice\"));   // Hello, Alice!\n\n// Higher-order functions\nconst numbers = [1, 2, 3, 4, 5];\nconst squared = numbers.map(n => n ** 2);\nconst evens = numbers.filter(n => n % 2 === 0);\nconst sum = numbers.reduce((acc, n) => acc + n, 0);\n\nconsole.log(squared);\nconsole.log(evens);\nconsole.log(sum);",
+        "output": "7\n12\nHello, World!\nHello, Alice!\n[1, 4, 9, 16, 25]\n[2, 4]\n15"
+      },
+      "quiz": [
+        {
+          "question": "Which function syntax creates an arrow function?",
+          "options": ["function() {}", "def () {}", "() => {}", "fn() {}"],
+          "correct": 2,
+          "explanation": "Arrow functions use the => syntax. They provide a concise way to write functions and don't bind their own 'this'."
+        },
+        {
+          "question": "What does the map() method do to an array?",
+          "options": ["Filters elements", "Finds an element", "Creates a new array by transforming each element", "Sorts the array"],
+          "correct": 2,
+          "explanation": "map() creates a new array with the results of calling a callback function on every element in the original array."
+        },
+        {
+          "question": "What is a higher-order function?",
+          "options": ["A function with more than 5 parameters", "A function that takes or returns other functions", "A function defined in the global scope", "A built-in JavaScript function"],
+          "correct": 1,
+          "explanation": "Higher-order functions either accept functions as arguments, return functions, or both. Examples: map(), filter(), reduce()."
+        }
+      ]
+    },
+    {
+      "id": "loops",
+      "title": "Loops",
+      "description": "Iterating with different loop types",
+      "content": {
+        "explanation": "JavaScript offers several loop constructs:\n\n• for — classic loop with initializer, condition, update\n• while — loops while condition is true\n• do...while — executes at least once\n• for...of — iterates over iterable values (arrays, strings)\n• for...in — iterates over object keys\n\nModern JavaScript also uses array methods like forEach(), map(), and filter() as functional alternatives to loops.\n\nBreak exits a loop, continue skips the current iteration.",
+        "code": "// Classic for loop\nfor (let i = 0; i < 5; i++) {\n    process.stdout.write(i + \" \");\n}\nconsole.log();\n\n// for...of (arrays)\nconst colors = [\"red\", \"green\", \"blue\"];\nfor (const color of colors) {\n    console.log(color);\n}\n\n// for...in (objects)\nconst person = { name: \"Alice\", age: 25 };\nfor (const key in person) {\n    console.log(`${key}: ${person[key]}`);\n}\n\n// while loop\nlet count = 3;\nwhile (count > 0) {\n    console.log(`Countdown: ${count}`);\n    count--;\n}\n\n// forEach\n[1, 2, 3].forEach(n => console.log(n * 10));",
+        "output": "0 1 2 3 4 \nred\ngreen\nblue\nname: Alice\nage: 25\nCountdown: 3\nCountdown: 2\nCountdown: 1\n10\n20\n30"
+      },
+      "quiz": [
+        {
+          "question": "Which loop iterates over the values of an array?",
+          "options": ["for...in", "for...of", "while", "do...while"],
+          "correct": 1,
+          "explanation": "for...of iterates over the values of an iterable (array, string, etc.), while for...in iterates over object keys."
+        },
+        {
+          "question": "What is the difference between for...in and for...of?",
+          "options": ["They are the same", "for...in is for arrays, for...of is for objects", "for...in iterates keys, for...of iterates values", "for...of is slower"],
+          "correct": 2,
+          "explanation": "for...in iterates over the enumerable property keys of an object. for...of iterates over the values of an iterable."
+        },
+        {
+          "question": "A do...while loop guarantees execution how many times minimum?",
+          "options": ["0", "1", "2", "Depends on condition"],
+          "correct": 1,
+          "explanation": "A do...while loop always executes the body at least once because the condition is checked after the first execution."
+        }
+      ]
+    },
+    {
+      "id": "dom",
+      "title": "DOM Manipulation",
+      "description": "Interacting with HTML using JavaScript",
+      "content": {
+        "explanation": "The Document Object Model (DOM) is a programming interface for HTML documents. It represents the page as a tree of objects that JavaScript can read and modify.\n\nCommon DOM operations:\n• querySelector / querySelectorAll — select elements\n• textContent / innerHTML — set text or HTML\n• addEventListener — respond to user events\n• createElement / appendChild — create new elements\n• classList.add/remove/toggle — manage CSS classes\n• style — directly set inline styles\n\nThe DOM is how JavaScript makes pages dynamic and interactive.",
+        "code": "// Select elements\nconst heading = document.querySelector('h1');\nconst buttons = document.querySelectorAll('button');\n\n// Modify content\nheading.textContent = 'Hello from JS!';\nheading.style.color = 'blue';\n\n// Create and append elements\nconst para = document.createElement('p');\npara.textContent = 'Dynamically created!';\npara.classList.add('highlight');\ndocument.body.appendChild(para);\n\n// Event listener\nconst btn = document.querySelector('#myBtn');\nbtn.addEventListener('click', function() {\n    this.textContent = 'Clicked!';\n    this.classList.toggle('active');\n});\n\n// Change multiple elements\nbuttons.forEach(btn => {\n    btn.style.backgroundColor = 'teal';\n});",
+        "output": "// (Run in browser console or HTML file)\n// Heading text changes to 'Hello from JS!'\n// New paragraph appears on page\n// Button text changes when clicked"
+      },
+      "quiz": [
+        {
+          "question": "Which method selects the FIRST matching element in the DOM?",
+          "options": ["getElementById()", "querySelector()", "getElement()", "findElement()"],
+          "correct": 1,
+          "explanation": "querySelector() returns the first element that matches the specified CSS selector. querySelectorAll() returns all matches."
+        },
+        {
+          "question": "What does addEventListener() do?",
+          "options": ["Adds HTML to the page", "Selects a DOM element", "Attaches an event handler to an element", "Creates new HTML elements"],
+          "correct": 2,
+          "explanation": "addEventListener() attaches a callback function to an element that runs when a specified event (click, input, etc.) occurs."
+        },
+        {
+          "question": "What does innerHTML differ from textContent?",
+          "options": ["They are identical", "innerHTML parses HTML tags; textContent treats everything as plain text", "textContent is faster to read", "innerHTML only works on div elements"],
+          "correct": 1,
+          "explanation": "innerHTML parses the string as HTML markup. textContent treats the string as plain text (safer against XSS attacks)."
+        }
+      ]
+    },
+    {
+      "id": "async",
+      "title": "Async & Promises",
+      "description": "Handling asynchronous operations",
+      "content": {
+        "explanation": "JavaScript is single-threaded but asynchronous. It uses an event loop to handle async operations without blocking.\n\nAsync patterns evolution:\n1. Callbacks — oldest approach, leads to 'callback hell'\n2. Promises — cleaner chaining with .then() and .catch()\n3. async/await — modern, reads like synchronous code\n\nA Promise has three states: pending, fulfilled, rejected.\nasync functions always return a Promise. await pauses execution until the Promise settles.\n\nThe Fetch API uses Promises to make HTTP requests.",
+        "code": "// Promise example\nconst fetchData = new Promise((resolve, reject) => {\n    const success = true;\n    if (success) {\n        resolve({ data: 'Hello from API!' });\n    } else {\n        reject(new Error('Something went wrong'));\n    }\n});\n\nfetchData\n    .then(result => console.log(result.data))\n    .catch(err => console.error(err.message));\n\n// async/await\nasync function getUserData(id) {\n    try {\n        const response = await fetch(\n            `https://jsonplaceholder.typicode.com/users/${id}`\n        );\n        const user = await response.json();\n        console.log(user.name);\n        return user;\n    } catch (error) {\n        console.error('Fetch error:', error);\n    }\n}\n\ngetUserData(1);",
+        "output": "Hello from API!\nLeanne Graham"
+      },
+      "quiz": [
+        {
+          "question": "Which keyword makes a function return a Promise?",
+          "options": ["promise", "await", "async", "then"],
+          "correct": 2,
+          "explanation": "The 'async' keyword before a function declaration makes it automatically return a Promise."
+        },
+        {
+          "question": "What are the three states of a Promise?",
+          "options": ["start, run, stop", "pending, fulfilled, rejected", "init, success, fail", "waiting, done, error"],
+          "correct": 1,
+          "explanation": "A Promise can be in one of three states: pending (not yet settled), fulfilled (completed successfully), or rejected (failed)."
+        },
+        {
+          "question": "What does 'await' do?",
+          "options": ["Creates a new Promise", "Pauses execution until a Promise settles", "Rejects a Promise", "Runs code in the background"],
+          "correct": 1,
+          "explanation": "'await' pauses the async function execution until the Promise resolves, then returns the resolved value."
+        }
+      ]
+    },
+    {
+      "id": "oop",
+      "title": "OOP",
+      "description": "Classes and object-oriented patterns in JavaScript",
+      "content": {
+        "explanation": "JavaScript supports OOP with prototype-based inheritance. ES6 introduced class syntax as syntactic sugar over prototypes.\n\nKey concepts:\n• class — template for objects\n• constructor — initializes new instances\n• this — refers to the current object\n• extends — creates inheritance\n• super — calls parent constructor/methods\n• static — class-level methods not tied to instances\n• Getters/Setters — computed properties\n\nUnder the hood, JavaScript classes are still prototype-based, but the class syntax is much cleaner to write and read.",
+        "code": "class Shape {\n    constructor(color) {\n        this.color = color;\n    }\n\n    describe() {\n        return `A ${this.color} shape`;\n    }\n\n    static create(color) {\n        return new Shape(color);\n    }\n}\n\nclass Circle extends Shape {\n    constructor(color, radius) {\n        super(color);\n        this.radius = radius;\n    }\n\n    get area() {\n        return (Math.PI * this.radius ** 2).toFixed(2);\n    }\n\n    describe() {\n        return `${super.describe()} (circle, r=${this.radius})`;\n    }\n}\n\nconst c = new Circle('red', 5);\nconsole.log(c.describe());\nconsole.log(`Area: ${c.area}`);\nconsole.log(Shape.create('blue').describe());",
+        "output": "A red shape (circle, r=5)\nArea: 78.54\nA blue shape"
+      },
+      "quiz": [
+        {
+          "question": "What does 'super()' do in a subclass constructor?",
+          "options": ["Calls a static method", "Creates a new instance", "Calls the parent class constructor", "Destroys the parent class"],
+          "correct": 2,
+          "explanation": "super() calls the parent class constructor, allowing the subclass to initialize inherited properties."
+        },
+        {
+          "question": "What is a static method in a class?",
+          "options": ["A method that doesn't change", "A method called on the class itself, not instances", "A private method", "A method that runs automatically"],
+          "correct": 1,
+          "explanation": "Static methods belong to the class itself, not to instances. Call them as ClassName.method() without creating objects."
+        },
+        {
+          "question": "What is a getter in JavaScript?",
+          "options": ["A method that sets a property", "A computed property accessed like a regular property", "A way to get external data", "A built-in Array method"],
+          "correct": 1,
+          "explanation": "A getter is defined with 'get' and accessed like a property (without ()). It computes a value when accessed."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "topics": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "description": "What is Java and its key features",
+      "content": {
+        "explanation": "Java is a class-based, object-oriented programming language designed to have as few implementation dependencies as possible. It was created by James Gosling at Sun Microsystems in 1995.\n\nJava's motto: 'Write Once, Run Anywhere' (WORA) — Java programs compile to bytecode that runs on the Java Virtual Machine (JVM), making them platform-independent.\n\nKey features:\n• Object-oriented\n• Platform independent via JVM\n• Strongly and statically typed\n• Automatic memory management (garbage collection)\n• Rich standard library\n• Used in Android development, enterprise applications, big data",
+        "code": "// HelloWorld.java\npublic class HelloWorld {\n    public static void main(String[] args) {\n        // Print to console\n        System.out.println(\"Hello, World!\");\n        \n        // Variables\n        String name = \"CodeAtlas\";\n        int year = 2024;\n        \n        System.out.println(\"Welcome to \" + name + \" in \" + year + \"!\");\n        \n        // Math\n        double pi = Math.PI;\n        System.out.printf(\"Pi ≈ %.4f%n\", pi);\n    }\n}",
+        "output": "Hello, World!\nWelcome to CodeAtlas in 2024!\nPi ≈ 3.1416"
+      },
+      "quiz": [
+        {
+          "question": "Who created Java?",
+          "options": ["Guido van Rossum", "Bjarne Stroustrup", "James Gosling", "Dennis Ritchie"],
+          "correct": 2,
+          "explanation": "Java was created by James Gosling at Sun Microsystems (later acquired by Oracle) and released in 1995."
+        },
+        {
+          "question": "What does JVM stand for?",
+          "options": ["Java Virtual Module", "Java Variable Manager", "Java Virtual Machine", "Java Variable Method"],
+          "correct": 2,
+          "explanation": "JVM stands for Java Virtual Machine — it executes Java bytecode and provides platform independence."
+        },
+        {
+          "question": "What is Java's main entry point method signature?",
+          "options": ["public void main()", "public static void main(String[] args)", "static main(args)", "void start()"],
+          "correct": 1,
+          "explanation": "Every Java application must have a main method with the exact signature: public static void main(String[] args)."
+        }
+      ]
+    },
+    {
+      "id": "variables",
+      "title": "Variables & Types",
+      "description": "Static typing and primitive types in Java",
+      "content": {
+        "explanation": "Java is statically typed — you must declare the type of every variable before using it. Java has two categories of types:\n\nPrimitive types (8 total):\n• byte, short, int, long — integers\n• float, double — floating-point numbers\n• boolean — true or false\n• char — single character\n\nReference types (Objects):\n• String, Arrays, ArrayList, etc.\n\nType casting allows converting between compatible types. Widening (e.g., int to double) is automatic; narrowing requires explicit cast.",
+        "code": "public class Variables {\n    public static void main(String[] args) {\n        // Primitive types\n        int age = 25;\n        double height = 5.9;\n        boolean isStudent = true;\n        char grade = 'A';\n        long bigNum = 9876543210L;\n        \n        System.out.println(\"Age: \" + age);\n        System.out.println(\"Height: \" + height);\n        System.out.println(\"Student: \" + isStudent);\n        System.out.println(\"Grade: \" + grade);\n        \n        // String (reference type)\n        String name = \"Alice\";\n        System.out.println(\"Name: \" + name);\n        System.out.println(\"Length: \" + name.length());\n        \n        // Type casting\n        double d = 9.99;\n        int truncated = (int) d; // explicit narrow cast\n        System.out.println(\"Truncated: \" + truncated);\n    }\n}",
+        "output": "Age: 25\nHeight: 5.9\nStudent: true\nGrade: A\nName: Alice\nLength: 5\nTruncated: 9"
+      },
+      "quiz": [
+        {
+          "question": "How many primitive data types does Java have?",
+          "options": ["4", "6", "8", "10"],
+          "correct": 2,
+          "explanation": "Java has 8 primitive types: byte, short, int, long, float, double, boolean, and char."
+        },
+        {
+          "question": "What suffix is needed for long literals in Java?",
+          "options": ["l or L", "n or N", "d or D", "No suffix needed"],
+          "correct": 0,
+          "explanation": "Long literals need an 'L' suffix (e.g., 9876543210L) to distinguish them from int literals."
+        },
+        {
+          "question": "Which cast is required when narrowing types (e.g., double to int)?",
+          "options": ["Implicit cast", "Explicit cast", "Auto-boxing", "String conversion"],
+          "correct": 1,
+          "explanation": "Narrowing conversions (e.g., double to int) require explicit casting with parentheses: int x = (int) 9.99;"
+        }
+      ]
+    },
+    {
+      "id": "loops",
+      "title": "Loops",
+      "description": "for, while, and enhanced for loops in Java",
+      "content": {
+        "explanation": "Java has several loop constructs:\n\n• for loop — classic index-based loop\n• enhanced for (for-each) — iterates over arrays and collections\n• while loop — condition-based loop\n• do-while loop — executes at least once\n\nJava also has break and continue for flow control:\n• break — exits the loop\n• continue — skips current iteration\n• Labeled break — breaks out of nested loops\n\nChoose the right loop: for-each for cleaner iteration over collections, traditional for when you need index access.",
+        "code": "public class Loops {\n    public static void main(String[] args) {\n        // Traditional for loop\n        for (int i = 1; i <= 5; i++) {\n            System.out.print(i + \" \");\n        }\n        System.out.println();\n        \n        // Enhanced for-each loop\n        String[] fruits = {\"Apple\", \"Banana\", \"Cherry\"};\n        for (String fruit : fruits) {\n            System.out.println(fruit);\n        }\n        \n        // While loop\n        int n = 1;\n        while (n <= 3) {\n            System.out.println(\"While: \" + n);\n            n++;\n        }\n        \n        // Break and continue\n        for (int i = 0; i < 10; i++) {\n            if (i % 2 != 0) continue;\n            if (i > 7) break;\n            System.out.print(i + \" \");\n        }\n    }\n}",
+        "output": "1 2 3 4 5 \nApple\nBanana\nCherry\nWhile: 1\nWhile: 2\nWhile: 3\n0 2 4 6 "
+      },
+      "quiz": [
+        {
+          "question": "What is the syntax of Java's enhanced for loop?",
+          "options": ["for (i in array)", "foreach (item : array)", "for (Type item : collection)", "for each (item in list)"],
+          "correct": 2,
+          "explanation": "Java's enhanced for loop uses colon: for (Type item : collection) — it iterates over each element in the collection."
+        },
+        {
+          "question": "Which statement skips the current iteration without exiting the loop?",
+          "options": ["break", "return", "continue", "skip"],
+          "correct": 2,
+          "explanation": "continue skips the remaining code in the current loop iteration and jumps to the next iteration."
+        },
+        {
+          "question": "A do-while loop executes the body at least how many times?",
+          "options": ["0", "1", "2", "Until condition is false"],
+          "correct": 1,
+          "explanation": "A do-while loop always executes the body at least once because the condition is evaluated after the first execution."
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Methods",
+      "description": "Defining and calling methods in Java",
+      "content": {
+        "explanation": "In Java, functions are called methods and must be defined inside a class. Every method has:\n• Access modifier (public, private, protected, package-private)\n• Return type (void if nothing returned)\n• Method name\n• Parameters (optional)\n• Body\n\nMethod overloading — same method name, different parameters.\nMethods can be static (called on class) or instance (called on object).\n\nJava passes primitives by value and objects by reference.",
+        "code": "public class Methods {\n    // Static method - called without object\n    public static int add(int a, int b) {\n        return a + b;\n    }\n    \n    // Method overloading\n    public static double add(double a, double b) {\n        return a + b;\n    }\n    \n    // Recursive method\n    public static int factorial(int n) {\n        if (n <= 1) return 1;\n        return n * factorial(n - 1);\n    }\n    \n    // Variable arguments (varargs)\n    public static int sum(int... nums) {\n        int total = 0;\n        for (int n : nums) total += n;\n        return total;\n    }\n    \n    public static void main(String[] args) {\n        System.out.println(add(3, 4));\n        System.out.println(add(3.5, 4.2));\n        System.out.println(factorial(5));\n        System.out.println(sum(1, 2, 3, 4, 5));\n    }\n}",
+        "output": "7\n7.7\n120\n15"
+      },
+      "quiz": [
+        {
+          "question": "What is method overloading?",
+          "options": ["A method calling itself", "Same method name with different parameters", "Overriding a parent method", "Making a method private"],
+          "correct": 1,
+          "explanation": "Method overloading allows multiple methods with the same name but different parameter types or counts in the same class."
+        },
+        {
+          "question": "What return type should a method have if it returns nothing?",
+          "options": ["null", "nothing", "void", "empty"],
+          "correct": 2,
+          "explanation": "void is the return type when a method doesn't return any value. It's required — you cannot omit the return type in Java."
+        },
+        {
+          "question": "What does 'static' mean in a method declaration?",
+          "options": ["The method cannot be changed", "The method belongs to the class, not instances", "The method is private", "The method runs at startup"],
+          "correct": 1,
+          "explanation": "A static method belongs to the class itself and can be called without creating an instance: ClassName.method()."
+        }
+      ]
+    },
+    {
+      "id": "oop",
+      "title": "OOP",
+      "description": "Classes, inheritance, and interfaces in Java",
+      "content": {
+        "explanation": "Java is built around OOP principles:\n\n• Encapsulation — private fields + public getters/setters\n• Inheritance — class extends another class (single inheritance)\n• Polymorphism — override methods, interface-based\n• Abstraction — abstract classes and interfaces\n\nKey keywords:\n• extends — inherit from a class\n• implements — implement an interface\n• abstract — cannot be instantiated\n• interface — defines a contract\n• final — cannot be extended/overridden\n• @Override — annotation to override parent method",
+        "code": "// Base (parent) class\npublic class Animal {\n    private String name;\n    protected String sound;\n    \n    public Animal(String name, String sound) {\n        this.name = name;\n        this.sound = sound;\n    }\n    \n    public String getName() { return name; }\n    \n    public String speak() {\n        return name + \" says \" + sound;\n    }\n}\n\n// Child class inheriting Animal\nclass Dog extends Animal {\n    public Dog(String name) {\n        super(name, \"Woof!\");\n    }\n    \n    @Override\n    public String speak() {\n        return super.speak() + \" 🐕\";\n    }\n}\n\n// Main\npublic class Main {\n    public static void main(String[] args) {\n        Animal cat = new Animal(\"Cat\", \"Meow\");\n        Dog dog = new Dog(\"Rex\");\n        System.out.println(cat.speak());\n        System.out.println(dog.speak());\n    }\n}",
+        "output": "Cat says Meow\nRex says Woof! 🐕"
+      },
+      "quiz": [
+        {
+          "question": "What annotation is used when overriding a parent method in Java?",
+          "options": ["@Override", "@Overwrite", "@Super", "@Extends"],
+          "correct": 0,
+          "explanation": "@Override annotation tells the compiler you intend to override a parent method, catching typos and mistakes at compile time."
+        },
+        {
+          "question": "How many parent classes can a Java class extend?",
+          "options": ["Multiple", "Only one", "Up to three", "Unlimited"],
+          "correct": 1,
+          "explanation": "Java supports single inheritance — a class can only extend one parent class. Multiple interfaces can be implemented."
+        },
+        {
+          "question": "What is the purpose of a private field with a public getter?",
+          "options": ["Inheritance", "Polymorphism", "Encapsulation", "Abstraction"],
+          "correct": 2,
+          "explanation": "Private fields with public getters/setters implement encapsulation — controlling access to an object's internal state."
+        }
+      ]
+    },
+    {
+      "id": "collections",
+      "title": "Collections",
+      "description": "ArrayList, HashMap and other collections",
+      "content": {
+        "explanation": "Java's Collections Framework provides data structures for storing and manipulating groups of objects.\n\nCommon collections:\n• ArrayList<T> — dynamic array, ordered, allows duplicates\n• LinkedList<T> — doubly linked, efficient insert/delete\n• HashSet<T> — unique elements, no order guarantee\n• TreeSet<T> — unique elements, sorted\n• HashMap<K,V> — key-value pairs, fast lookup\n• TreeMap<K,V> — sorted key-value pairs\n\nAll use generics (<T>) to specify the type of elements stored.\nUse the Collections utility class for sorting, searching, etc.",
+        "code": "import java.util.*;\n\npublic class CollectionsDemo {\n    public static void main(String[] args) {\n        // ArrayList\n        ArrayList<String> fruits = new ArrayList<>();\n        fruits.add(\"Apple\");\n        fruits.add(\"Banana\");\n        fruits.add(\"Cherry\");\n        System.out.println(fruits);\n        System.out.println(\"Size: \" + fruits.size());\n        \n        // HashMap\n        HashMap<String, Integer> scores = new HashMap<>();\n        scores.put(\"Alice\", 95);\n        scores.put(\"Bob\", 87);\n        scores.put(\"Charlie\", 92);\n        \n        for (Map.Entry<String, Integer> entry : scores.entrySet()) {\n            System.out.println(entry.getKey() + \": \" + entry.getValue());\n        }\n        \n        // Sort ArrayList\n        Collections.sort(fruits);\n        System.out.println(\"Sorted: \" + fruits);\n    }\n}",
+        "output": "[Apple, Banana, Cherry]\nSize: 3\nAlice: 95\nBob: 87\nCharlie: 92\nSorted: [Apple, Banana, Cherry]"
+      },
+      "quiz": [
+        {
+          "question": "Which collection type stores unique elements with no guaranteed order?",
+          "options": ["ArrayList", "LinkedList", "HashSet", "HashMap"],
+          "correct": 2,
+          "explanation": "HashSet stores unique elements only and does not guarantee insertion order. Duplicates are silently ignored."
+        },
+        {
+          "question": "What does ArrayList<String> indicate?",
+          "options": ["A String that stores lists", "An ArrayList with generics type String", "A subclass of String", "A String array"],
+          "correct": 1,
+          "explanation": "ArrayList<String> uses Java generics — it specifies that this ArrayList can only hold String objects."
+        },
+        {
+          "question": "Which method adds an element to a HashMap?",
+          "options": ["add(key, value)", "insert(key, value)", "put(key, value)", "set(key, value)"],
+          "correct": 2,
+          "explanation": "HashMap uses put(key, value) to add or update key-value pairs."
+        }
+      ]
+    }
+  ]
+}
